@@ -1,0 +1,39 @@
+{
+  "name": "pulsechain-deploy-toolkit",
+  "version": "0.1.0",
+  "description": "Read-only verification scripts + RPC patterns for shipping safer dApps on PulseChain. Extracted from one painful debugging day on Darker Matter.",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "author": "AGOGMax",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AGOGMax/pulsechain-deploy-toolkit.git"
+  },
+  "keywords": [
+    "pulsechain",
+    "evm",
+    "viem",
+    "forge",
+    "foundry",
+    "rpc",
+    "deploy",
+    "verification",
+    "post-deploy",
+    "simulation"
+  ],
+  "scripts": {
+    "check": "node scripts/check-post-deploy.mjs",
+    "sim:jackpot": "node scripts/sim-jackpot-paths.mjs",
+    "sim:stake": "node scripts/sim-stake-lifecycle.mjs",
+    "sim:tax": "node scripts/sim-tax-flows.mjs",
+    "sync:addresses": "node scripts/sync-broadcast-addresses.mjs",
+    "verify-all": "node scripts/sync-broadcast-addresses.mjs && node scripts/check-post-deploy.mjs && node scripts/sim-stake-lifecycle.mjs && node scripts/sim-tax-flows.mjs && node scripts/sim-jackpot-paths.mjs"
+  },
+  "dependencies": {
+    "viem": "^2.23.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
